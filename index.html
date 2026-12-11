@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MutfakBütçe • Akıllı Tarif & 5 Market Fiyat Planlayıcı</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-badge">AKILLI MUTFAK ASİSTANI</div>
+            <h1>MutfakBütçe & Tarif Planlayıcı</h1>
+            <p>Haftalık bütçeni belirle, dolabındakileri işaretle; ŞOK, BİM, A101, Migros ve Çağdaş fiyatlarıyla en uygun menüyü çıkaralım.</p>
+        </header>
+
+        <!-- ADIM 1: BÜTÇE & EKİPMAN -->
+        <section class="card step-card">
+            <div class="step-header">
+                <span class="step-num">1</span>
+                <h2>Haftalık Market Bütçesi & Mutfak Ekipmanları</h2>
+            </div>
+            
+            <div class="budget-row">
+                <div class="input-group">
+                    <label for="weeklyBudget">Haftalık Ekstra Market Bütçen (TL)</label>
+                    <input type="number" id="weeklyBudget" value="1200" min="100" step="50">
+                </div>
+                <div class="input-group">
+                    <label for="personCount">Kaç Kişilik Pişecek?</label>
+                    <select id="personCount">
+                        <option value="1">1 Kişilik</option>
+                        <option value="2" selected>2 Kişilik</option>
+                        <option value="4">4 Kişilik</option>
+                    </select>
+                </div>
+            </div>
+
+            <label class="sub-label">Evinde Hangi Pişirme Ekipmanları Var?</label>
+            <div class="chip-grid" id="equipmentList">
+                <button class="chip active" data-eq="ocak">Ocak / Tava / Tencere</button>
+                <button class="chip active" data-eq="firin">Fırın</button>
+                <button class="chip" data-eq="airfryer">Airfryer</button>
+                <button class="chip" data-eq="blender">Blender / Rondo</button>
+                <button class="chip" data-eq="tost">Tost Makinesi</button>
+            </div>
+        </section>
+
+        <!-- ADIM 2: BUZDOLABI & KİLER ENVANTERİ -->
+        <section class="card step-card">
+            <div class="step-header">
+                <span class="step-num">2</span>
+                <h2>Buzdolabında ve Kilerde Neler Var? (Satın Alınmayacaklar)</h2>
+            </div>
+            <p class="hint">Evde zaten olan ürünleri işaretle; market sepeti maliyetinden otomatik düşelim.</p>
+            
+            <div id="pantryCategories"></div>
+        </section>
+
+        <!-- ADIM 3: YEMEK TARZI -->
+        <section class="card step-card">
+            <div class="step-header">
+                <span class="step-num">3</span>
+                <h2>Nasıl Bir Beslenme / Yemek Tarzı İstiyorsun?</h2>
+            </div>
+            <div class="style-grid" id="mealStyleList">
+                <button class="style-card active" data-style="all">
+                    <strong>Tümü / Karışık</strong>
+                    <span>Bütçeme en uygun tüm tarifler</span>
+                </button>
+                <button class="style-card" data-style="protein">
+                    <strong>Protein Ağırlıklı</strong>
+                    <span>Tavuk, et, yumurta ve bakliyat odaklı</span>
+                </button>
+                <button class="style-card" data-style="healthy">
+                    <strong>Sağlıklı & Fit</strong>
+                    <span>Düşük yağlı, sebze ve fırın/airfryer tarifleri</span>
+                </button>
+                <button class="style-card" data-style="carb">
+                    <strong>Karbonhidrat & Doyurucu</strong>
+                    <span>Makarna, pilav, patates ve hamur işleri</span>
+                </button>
+                <button class="style-card" data-style="fastfood">
+                    <strong>Ev Yapımı Fast Food</strong>
+                    <span>Burger, wrap, çıtır tavuk, patates</span>
+                </button>
+                <button class="style-card" data-style="dessert">
+                    <strong>Tatlı & Atıştırmalık</strong>
+                    <span>Sütlü tatlılar, kek ve pratik tatlılar</span>
+                </button>
+            </div>
+
+            <button class="primary-btn" onclick="generatePlan()">5 Market Fiyatlarıyla Menü ve Sepet Oluştur</button>
+        </section>
+
+        <!-- ADIM 4: SONUÇLAR & 5 MARKET KARŞILAŞTIRMASI -->
+        <section id="resultsSection" class="results-wrapper" style="display:none;">
+            <div class="market-summary-box" id="marketComparisonBox"></div>
+            <h2 class="section-title">Sana Özel Seçilen Tarifler & Eksik Maliyetleri</h2>
+            <div id="recipesOutput" class="recipes-grid"></div>
+        </section>
+
+        <footer>
+            Mehmet Altunboğa & Partneri için tasarlandı • GitHub Pages üzerinde çalışmaktadır.
+        </footer>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
